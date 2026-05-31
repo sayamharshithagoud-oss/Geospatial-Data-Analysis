@@ -1,0 +1,19 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("sales_data.csv")
+
+# Top sales locations
+top_locations = df.sort_values(by="Sales", ascending=False)
+
+print(top_locations[['City', 'State', 'Sales']].head())
+
+# Plot sales by city
+plt.figure(figsize=(10,5))
+plt.bar(top_locations['City'].head(10),
+        top_locations['Sales'].head(10))
+plt.xticks(rotation=45)
+plt.title("Top 10 Locations by Sales")
+plt.ylabel("Sales")
+plt.show()
